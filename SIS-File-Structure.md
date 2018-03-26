@@ -8,7 +8,7 @@ struct sis_header {
             uint32_t uid3;
             uint32_t uid4;
 
-            uint32_t checksum;
+            uint16_t checksum;
             uint16_t lang_count;
             uint16_t file_count;
             uint16_t req_count;
