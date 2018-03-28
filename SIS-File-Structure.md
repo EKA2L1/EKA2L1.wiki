@@ -40,4 +40,16 @@ void sis_parser::valid_offset() {
 }
 ```
 
-## Metadata
+## Contents
+
+SISContents contains all metadatas and app datas. 
+
+```c++
+struct sis_contents: public sis_type {
+   sis_controller_checksum controller_checksum;
+   sis_data_checksum data_checksum;
+
+   sis_controller controller;
+   sis_data data;
+}
+```
