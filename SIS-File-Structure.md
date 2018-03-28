@@ -1,37 +1,13 @@
-**NEEDS REVIEW**
+Visit this [link](http://www.cryer.co.uk/file-types/s/sis/softwareinstallsis.pdf) for detail info. This page is just a recap.
 
-# HEADER
-```c++
-struct sis_header {
-            uint32_t uid1;
-            uint32_t uid2;
-            uint32_t uid3;
-            uint32_t uid4;
+## Initial view
 
-            uint16_t checksum;
-            uint16_t lang_count;
-            uint16_t file_count;
-            uint16_t req_count;
+The Symbian Package file (aka SIS) is a complex piece of design.
+A SIS consists of a Header, mutiple Controllers and Data
 
-            uint16_t install_lang;
-            uint16_t install_file;
-            uint16_t install_drive;
+## Header
 
-            uint16_t cap_count;
-            uint32_t install_ver;
+The header contains **3 uid**: one is magic number, the second is for reserve use, and the third is the uid of the app.
+EKA2L1 takes this UID and immediately create an app folder for the file. App is installed mostly on E: (SD Card), with exception of app required to be installed on Local Drive. App data folder is created with path: DVC:/Private/<UID>
 
-            uint16_t option;
-            uint16_t type;
-
-            uint16_t major;
-            uint16_t minor;
-
-            uint32_t variant;
-            uint32_t langs_offset;
-            uint32_t files_offset;
-            uint32_t reqs_offset;
-
-            uint32_t certs_offset;
-            uint32_t names_offset;
-}
-```
+## 
