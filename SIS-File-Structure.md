@@ -1,4 +1,4 @@
-Visit this [link](http://www.cryer.co.uk/file-types/s/sis/softwareinstallsis.pdf) for detail info. This page is just a recap.
+Visit this [link](http://www.cryer.co.uk/file-types/s/sis/softwareinstallsis.pdf) for detail info. This page is just more detailed and more reversing that i made because of some infos are missing.
 
 ## Initial view
 
@@ -85,3 +85,11 @@ EKA2L1 defenition:
 ```
 
 The reason a utf16 string must be defined is because std::wstring is not portable (UTF32 on GCC and UTF16 on VS)
+
+## Array
+
+| Bytes | Usage | Class |
+|:-------:|:--------|:---------|
+| 4 | Field type - Always 0x02 | uint32_t |
+| 4 ~ 8 | Size of data after this | uint32_t ~ uint64_t |
+|       | Data need to parse |  |
