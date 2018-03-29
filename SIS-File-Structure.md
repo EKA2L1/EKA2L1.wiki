@@ -92,4 +92,36 @@ The reason a utf16 string must be defined is because std::wstring is not portabl
 |:-------:|:--------|:---------|
 | 4 | Field type - Always 0x02 | uint32_t |
 | 4 ~ 8 | Size of data after this | uint32_t ~ uint64_t |
-|       | Data need to parse |  |
+|  2   | Element field type | uint16_t |
+|    | Data need to parse | |
+
+This is something that the Symbian specification does not talk clearly. You have to read until the point where the read bytes count after reading the size, is equals to the size. For eg, a array (deflated) is in hex as:
+
+```
+02 00 00 00 0c 00 00 00 01 00 00 00 04 00 00 00 65 00 66 00
+```
+
+The first 4 bytes indicate that this an Array field. The next 4 bytes tell us that from the element type, there will be 0xc = 12 bytes. In fact, that's true. There are 12 bytes next, 4 bytes tell us the element type is String, next 4 bytes is the length * 2 of string, and 4 bytes left is an UTF-16 string with size of 2.
+
+## Version
+
+| Bytes | Usage | Class |
+|:-------:|:--------|:---------|
+| 4 | Field type - Always 0x04 | uint32_t |
+| 4 ~ 8 | Size of data after this | uint32_t ~ uint64_t |
+|  4 | Major | int32_t |
+|  4 | Minor | int32_t |
+| 4 | Build | int32_t |
+
+
+## Version range
+| Bytes | Usage | Class |
+|:-------:|:--------|:---------|
+| 4 | Field type - Always 0x02 | uint32_t |
+| 4 ~ 8 | Size of data after this | uint32_t ~ uint64_t |
+|       | From version | SISVersion |
+|    | To version | SISVersion |
+
+This is also a thing that Symbian SIS Specification does not talk about. The only thing they had talked about is the upgrade from reading the from and to version.
+
+*IF THE FROM VERSION IS ZERO, DO NOT CONTINUE READ*. The version range purpose at the beginning is to support for upgrading and targeting devices. If the from version is zero, it means that there is no need to read the **to version**
