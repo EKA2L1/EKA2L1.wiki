@@ -15,6 +15,8 @@ EKA2L1 takes this UID and immediately create an app folder for the file. App is 
 
 Every structure parsed from this file follow the same pattern. Structures are based on a class called SISField, which contains the hybrid field type and the physical size of data. The size is either 4 or 8 bits. To decide what to choose, first read 4 bytes and get the most significant bit ((num & 0xFFFFFFFF) << 31). If it's zero, continue reading. 
 
+The type variable is not available in SISArray. The SISArray contains the field type of all element.
+
 ```c++
 struct sis_field {
     sis_field_type type;
@@ -44,6 +46,17 @@ void sis_parser::valid_offset() {
 
 SISContents contains all metadatas and app datas. 
 
+| Bytes | Usage | Class |
+|:-------:|:--------|:---------|
+| 4 | Field type - Always 0xC | uint32_t |
+| 4 ~ 8 | Compressed Size | uint32_t ~ uint64_t |
+|  | Controller Checksum | SISControllerChecksum |
+|  | Data checksum | SISDataChecksum
+|  | Conmpressed Data (Controller Metadata) | SISCompressed |
+|  | App data | SISData |
+
+EKA2L1 Struct:
+
 ```c++
 struct sis_contents: public sis_type {
    sis_controller_checksum controller_checksum;
@@ -53,3 +66,22 @@ struct sis_contents: public sis_type {
    sis_data data;
 }
 ```
+
+## String
+
+| Bytes | Usage | Class |
+|:-------:|:--------|:---------|
+| 4 | Field type - Always 0xC | uint32_t |
+| 4 ~ 8 | String length | uint32_t ~ uint64_t |
+|       | UTF-16 String |  |
+
+EKA2L1 defenition:
+```c++
+    using utf16_string = std::basic_string<uint16_t>;
+
+    struct sis_string: public sis_field {
+        utf16_string str;
+    }
+```
+
+The reason a utf16 string must be defined is because std::wstring is not portable (UTF32 on GCC and UTF16 on VS)
