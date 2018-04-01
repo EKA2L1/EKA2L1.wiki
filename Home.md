@@ -2,7 +2,7 @@ Welcome to the EKA2L1 wiki!
 
 This wiki is mostly for developers. There will be some guides for user though for building this experimentally. Currently SSS extractor, ARMv6 Interpreter and SIS Package Extractor are being worked on. Nothing runs yet.
 
-If you see anyone says that this platform lacks of documentation, give them shit. Literally many documents are available, read some of this:
+If you see anyone says that this platform lacks of documentation, many documents are available, read some of this:
 - [EKA2 Kernel design](http://staff.ustc.edu.cn/~dingqing/teach/project/mobile/symbian%20os%20internal.pdf)
 - [EKA2 Kernel design (Symbian Open Source Archived)](https://web.archive.org/web/20100110091031/http://developer.symbian.org/wiki/index.php/Symbian_OS_Internals/)
 - [SIS File Structure](http://www.cryer.co.uk/file-types/s/sis/softwareinstallsis.pdf)
