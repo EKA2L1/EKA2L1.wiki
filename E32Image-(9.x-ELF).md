@@ -109,4 +109,13 @@ Although mrRossete wrote this only for EKA1, this is the same as EKA2
 and [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile.cpp#L468). 
     * You may not noticed this, but first the page size is added with the entry size. Then it's added with each relocation bytes (2 bytes). Therefore, to get the total size of relocation bytes, subtract the size in relocation entry with 8.
 
-## STILL IN PROGRESS
+## Document and repo referenced
+- Example loader: [link](https://github.com/bentokun/EKA2L1/blob/master/src/emu/loader/src/eka2img.cpp)
+- Repo:
+    * [ELF2E32](https://github.com/fedor4ever/elf2e32)
+    * [Engagemu](https://github.com/mrRosset/Engemu)
+- Documents:
+    * [Attoney's document about da header](https://web.archive.org/web/20080612140629/http://www.antonypranata.com:80/articles/new-symbian-os-9-executable-file-format-e32image)
+    * [SOI Appendix 2](http://staff.ustc.edu.cn/~dingqing/teach/project/mobile/symbian%20os%20internal.pdf)
+
+## WIP
