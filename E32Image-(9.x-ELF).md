@@ -105,7 +105,8 @@ Although mrRossete wrote this only for EKA1, this is the same as EKA2
 ```
 
 - PLEASE NOTE THAT THIS IS TRICKY: 
-    * The size includes itself, the base variable size and all relocation code size. This is detected [here] (https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile.cpp#L460) and [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile.cpp#L468). 
+    * The size includes itself, the base variable size and all relocation code size. This is detected [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile.cpp#L460)
+and [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile.cpp#L468). 
     * You may not noticed this, but first the page size is added with the entry size. Then it's added with each relocation bytes (2 bytes). Therefore, to get the total size of relocation bytes, subtract the size in relocation entry with 8.
 
-STILL IN PROGRESS
+## STILL IN PROGRESS
