@@ -1,3 +1,3 @@
 Provide to EKA2L1 your own firmware. The emulator will make sure to load, extract them and install all Z apps. Firmware dumping are currently being reversed, maybe easy considering documentations and an app already (NokiaCooker). Firmware provides libraries and pre-installed apps for the emulator.
 
-I don't choose to go HLE all, it's not impossible but will take big time. Instead, I will only emulate system call (alloc, map, io or cam, etc ...). System call is used in library that interacts directly with kernel like EUSER (most memorable library).
+I don't choose to go LLE. But i may mix the kernel library with the library extracted from the firmware (ROFS, which loader is publicly available in Symbian Kernel source)
