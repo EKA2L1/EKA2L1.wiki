@@ -104,14 +104,22 @@ Although mrRossete wrote this only for EKA1, this is the same as EKA2
         };
 ```
 
-## Compression
-- EPOC core uses ancient compression algorithm, since at 1994 there was byte pair compression doc published and zlib hasnt been so popular yet
-- See elf2e32 for inflating/deflating and byte pair compression. EKA2L1 has poor support for byte pair compression. 
-
 - PLEASE NOTE THAT THIS IS TRICKY: 
     * The size includes itself, the base variable size and all relocation code size. This is detected [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile.cpp#L460)
 and [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile.cpp#L468). 
     * You may not noticed this, but first the page size is added with the entry size. Then it's added with each relocation bytes (2 bytes). Therefore, to get the total size of relocation bytes, subtract the size in relocation entry with 8.
+
+## Compression
+- EPOC core uses ancient compression algorithm, since at 1994 there was byte pair compression doc published and zlib hasnt been so popular yet
+- See elf2e32 for inflating/deflating and byte pair compression. EKA2L1 has poor support for byte pair compression. 
+
+## Addition
+- Stubbing
+    * Stub a swi call and a mov call into the code. In the import section, add the offset of those stubs.
+    * When interrupt hook is called, it will read the symbol in the mov call.
+
+- Bridging
+    * Unimplemented
 
 ## Document and repo referenced
 - Example loader: [link](https://github.com/bentokun/EKA2L1/blob/master/src/emu/loader/src/eka2img.cpp)
