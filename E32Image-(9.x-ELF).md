@@ -104,6 +104,10 @@ Although mrRossete wrote this only for EKA1, this is the same as EKA2
         };
 ```
 
+## Compression
+- EPOC core uses ancient compression algorithm, since at 1994 there was byte pair compression doc published and zlib hasnt been so popular yet
+- See elf2e32 for inflating/deflating and byte pair compression. EKA2L1 has poor support for byte pair compression. 
+
 - PLEASE NOTE THAT THIS IS TRICKY: 
     * The size includes itself, the base variable size and all relocation code size. This is detected [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile.cpp#L460)
 and [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile.cpp#L468). 
@@ -117,5 +121,3 @@ and [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile
 - Documents:
     * [Attoney's document about da header](https://web.archive.org/web/20080612140629/http://www.antonypranata.com:80/articles/new-symbian-os-9-executable-file-format-e32image)
     * [SOI Appendix 2](http://staff.ustc.edu.cn/~dingqing/teach/project/mobile/symbian%20os%20internal.pdf)
-
-## WIP
