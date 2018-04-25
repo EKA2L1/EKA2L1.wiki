@@ -1,4 +1,4 @@
-A EKA2L1 file design since rsc sucks
+A EKA2L1 file design since evt sucks
 
 Header:
 - 0x00 -> 0x04: Magic ("sdbf")
