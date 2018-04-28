@@ -1,4 +1,4 @@
-Byte Pair Compression is an old, ancient compression used by Nokia when designed EPOC in the mid 1990s.
+Byte Pair Compression is an old, ancient compression used when designed EPOC in the mid 1990s.
 
 ## Structure
 
