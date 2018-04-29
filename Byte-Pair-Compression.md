@@ -19,6 +19,7 @@ After the header is the compressed data.
 - Zero: See Byte Pair Compression on Wikipedia
 - Data:
     * uint8_t total_pairs;
+    * uint8_t marker;
 
 - If the total_pairs is less then 32, then the pair is structured like below:
   ``` 
@@ -29,6 +30,13 @@ After the header is the compressed data.
   ```
 
 - Read and store this in a table. 
+- The key pair is either single or not single. 
+   * The pair is single when the key can not replaced, it stays the same. In this case, when you look up,
+  the key is equals to the data_a
+   * The pair is not single when the key is not equal to data_a, means you can replaced it. But please don't hesitate. 
+   * The pair is also single when the key is equals to the marker. In that case, you should replace the key  with the next data byte.
+
+- Then you replaced as normal. Please take note that you must replaced it recursively, until all the bytes is single and can not be replaced anymore.
 
 ## Reference:
 - [Open Sourced Byte Pair stream](https://github.com/SymbianSource/oss.FCL.sf.os.kernelhwsrv/blob/0c3208650587ac0230aed8a74e9bddb5288023eb/userlibandfileserver/fileserver/sfile/sf_pgcompr.cpp)
