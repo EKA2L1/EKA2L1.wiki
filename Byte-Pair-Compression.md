@@ -17,12 +17,18 @@ After the header is the compressed data.
 
 ## Decompression method description 
 - Zero: See Byte Pair Compression on Wikipedia
-- First uint8_t is the number of tokens
-- Next, read those tokens to get the pair key
-- Then, do things like normal as you see on Wikipedia (maybe not right?)
-- https://github.com/fedor4ever/elf2e32/blob/master/source/byte_pair.cpp#L316
-- The code in EKA2L1 is a cleaner version of this: instead of using labels, it uses lambda. 
-- https://en.wikipedia.org/wiki/Byte_pair_encoding
+- Data:
+    * uint8_t total_pairs;
+
+- If the total_pairs is less then 32, then the pair is structured like below:
+  ``` 
+   struct key_pair:
+        uint8_t key;
+        uint8_t data_a;
+        uint8_t data_b;
+  ```
+
+- Read and store this in a table. 
 
 ## Reference:
 - [Open Sourced Byte Pair stream](https://github.com/SymbianSource/oss.FCL.sf.os.kernelhwsrv/blob/0c3208650587ac0230aed8a74e9bddb5288023eb/userlibandfileserver/fileserver/sfile/sf_pgcompr.cpp)
