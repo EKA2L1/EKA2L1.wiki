@@ -21,5 +21,5 @@
 
 - There are other four types based on this: typeinfo_stub, vtable_stub, class_stub and module_stub. These are heavily depends on the information in db.yml and meta.yml
 
-- db.yml is where we stored all the nid of functions, which generated with hashing from its name
-- meta.yml is where we store the metadata of the class, includes the nid, typeinfo and vtable structure. These are generated from parsing result from EPOC headers using libclang, and the db.yml results.
+    * db.yml is where we stored all the nid of functions, which generated with hashing from its name
+    * meta.yml is where we store the metadata of the class, includes the nid, typeinfo and vtable structure. These are generated from parsing result from EPOC headers using libclang, and the db.yml results.
