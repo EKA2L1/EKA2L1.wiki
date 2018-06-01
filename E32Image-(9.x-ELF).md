@@ -113,19 +113,15 @@ and [here](https://github.com/fedor4ever/elf2e32/blob/master/source/e32imagefile
 - EPOC core uses ancient compression algorithm, since at 1994 there was byte pair compression doc published and zlib hasnt been so popular yet
 - See elf2e32 for inflating/deflating and byte pair compression. EKA2L1 has poor support for byte pair compression. 
 
-## Addition
-- Stubbing
-    * Stub a swi call and a mov call into the code. In the import section, add the offset of those stubs.
-    * When interrupt hook is called, it will read the symbol in the mov call.
-
-- Bridging
-    * Unimplemented
+## Import fixup
+- Two types, one is PE like and one is ELF like. PE like uses IAT, export directory and import section, while ELF like don't use IAT
+- See eka2img.cpp in loader for reference
 
 ## Document and repo referenced
 - Example loader: [link](https://github.com/bentokun/EKA2L1/blob/master/src/emu/loader/src/eka2img.cpp)
 - Repo:
     * [ELF2E32](https://github.com/fedor4ever/elf2e32)
-    * [Engagemu](https://github.com/mrRosset/Engemu)
+    * [Engemu](https://github.com/mrRosset/Engemu)
 - Documents:
     * [Attoney's document about da header](https://web.archive.org/web/20080612140629/http://www.antonypranata.com:80/articles/new-symbian-os-9-executable-file-format-e32image)
     * [SOI Appendix 2](http://staff.ustc.edu.cn/~dingqing/teach/project/mobile/symbian%20os%20internal.pdf)
