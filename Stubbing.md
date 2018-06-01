@@ -1,1 +1,0 @@
-Read this blog entry for more info: https://bentokun.github.io/2018/05/07/New-approach-to-Stubbing.html
