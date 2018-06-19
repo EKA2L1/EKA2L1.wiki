@@ -1,14 +1,18 @@
-- emu: Contains emulator code
+- Code structure:
+   - emu: Contains emulator code
      * common: Code that uses frequently and referenced much in the emulator code
      * core: The emulator core code, includes memory, cpu, audio handling code, etc...
-          * modules: contains all modules
+          * hle/epoc9: contains epoc9 HLE implementation
           * arm: contains ARM Jitter and Interpreter
-     * imgui: ImGui Interface
+          * abi: contains abi related code
+          * hle: contains code that resolves bridging, functions management, etc...
+          * kernel: kernel implementation
+          * services: IPC services and sessions implementation
+     * lazarus: GUI written in Pascal
+     * qt: GUI using QT
 
-- external: Dependencies
+   - external: Dependencies
 
 - Naming convention:
-    * Use ```std_naming``` convention for types and functions.
-    * For modules implementation, please reference to Symbian naming convention
-
-- Headers: EPOC32 headers are taken from Symbian Open Source project, which was released under Eclipse code License
+  * Use ```std_naming``` convention for types and functions.
+  * For modules implementation, please reference to Symbian naming convention for function. Implementation doesn't need to use that naming convention.
