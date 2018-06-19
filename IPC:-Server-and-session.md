@@ -22,4 +22,5 @@
     * RFs and RFile is the clearest example. RFs creates a session connected to the server "EFILE", owned by the process EFile.exe. When RFs sends a message to the session connected to EFile, for e.g: EFileRead, with IPC arguments. EFILE - An active object server continuously checks and receives message, processes it and returns request status, plus signal client request semaphore. 
 
 - # HLE handling
-    * EKA2L1 will receive messages and execute it each 64 ticks (this time is too small, may need to adjust it). A message that is delivered will be received in server::process_ipc_async(), made it freed from the delivered queue, processed and then signal request sema (sema_ptr request_sema)
+    * EKA2L1 will receive messages and execute it each 64 ticks (this time is too small, may need to adjust it). A message that is delivered will be received in server::process_ipc_async(), made it freed from the delivered queue, processed and then signal request sema (sema_ptr request_sema).
+   * The implementation of the IPC is heavily modified from Citra.
