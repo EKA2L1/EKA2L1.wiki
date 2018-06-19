@@ -20,6 +20,7 @@
 
 - # What really does User::WaitForAnyRequest do ?
     * It just wait for the request semaphore of the client thread, really. Until that semaphore is signaled, means that a request is done, it did nothing.
+    * WaitForAnyRequest means that any request done will make it not wait. So you don't know exactly what request is it. I don't know either, so shouldn't depend on it unless you are sured of what you were sending.
 
 - # Example ?
     * RFs and RFile is the clearest example. RFs creates a session connected to the server "EFILE", owned by the process EFile.exe. When RFs sends a message to the session connected to EFile, for e.g: EFileRead, with IPC arguments. EFILE - An active object server continuously checks and receives message, processes it and returns request status, plus signal client request semaphore. 
