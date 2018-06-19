@@ -1,2 +1,3 @@
 - Pointer must be wrapped in eka2l1::ptr<type>.
 - A class function that is not static has a hidden argument, that is the pointer to the class. When declaring a class function, you have to made the first argument as the pointer to the class. For e.g RChunk::Create should has the first argument as eka2l1::ptr<RChunk>.
+- Reference is pointer in disguise, uses eka2l1::ptr please.
