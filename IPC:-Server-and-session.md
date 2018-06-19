@@ -18,6 +18,9 @@
     * Client can choose to sends message asynchronously or synchronously. When sending synchronously message, it uses a thread-local shared message, already allocated. But when sending asynchronously message, it uses a free message in the session pool. The message will be freed again when accepted and transfered to parent. 
     * EKA1 only supports thread-local shared message, as you see it tied to RThread::ReadL and RThread::WriteL to read/write IPC args.
 
+- # What really does User::WaitForAnyRequest do ?
+    * It just wait for the request semaphore of the client thread, really. Until that semaphore is signaled, means that a request is done, it did nothing.
+
 - # Example ?
     * RFs and RFile is the clearest example. RFs creates a session connected to the server "EFILE", owned by the process EFile.exe. When RFs sends a message to the session connected to EFile, for e.g: EFileRead, with IPC arguments. EFILE - An active object server continuously checks and receives message, processes it and returns request status, plus signal client request semaphore. 
 
