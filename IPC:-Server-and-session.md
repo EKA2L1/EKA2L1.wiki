@@ -8,10 +8,18 @@
 
 - # How does IPC work in Symbian ?
     * Focused on EKA2 first: EKA2 has a clearer and much better IPC mechanism then EKA1. 
-    * First, a client, sends a message to a session. Message is owned by the kernel. A session is a bridge between client and server. The message went through that bridged and got delivered to the server. The server can choose to accept it, or put it in a waiting queue if it's not ready
+    * First, a client, sends a message to a session. 
+    * A message contains the function number and the IPC args. 
+    * A message can also contains arguments for the function. A function may not needed arguments. The maximum arguments that you can pass is 4, and they must all be casted to an integer. A descriptor can be also pinned, but I don't really care about that.
+    * A session is a bridge between client and server. The message went through that bridged and got delivered to the server. The server can choose to accept it, or put it in a waiting queue if it's not ready
     * I'm not sure about when a message is ready to be accepted, but looked at the source code, I guess that when a message has a receive destination, it will be accepted
     * Message then putted in the delivered queue, until it get received by the server by using RServer2::Receive. The Receive gives us destination of where the message will be transported to, so the message get accepted! When it gets accepted, the server process will own that message.
     * When a message is processed, it will signal the client thread's request semaphore, indicates that it has finished the request. User::WaitForAnyRequest will finished (if it's there)
+    * Client can choose to sends message asynchronously or synchronously. When sending synchronously message, it uses a thread-local shared message, already allocated. But when sending asynchronously message, it uses a free message in the session pool. The message will be freed again when accepted and transfered to parent. 
+    * EKA1 only supports thread-local shared message, as you see it tied to RThread::ReadL and RThread::WriteL to read/write IPC args.
 
 - # Example ?
-    * RFs and RFile is the clearest example. RFs creates a session connected to the server "EFILE", owned by the process EFile.exe. When RFs sends a message to the session connected to EFile, for e.g: EFileRead, with IPC arguments.
+    * RFs and RFile is the clearest example. RFs creates a session connected to the server "EFILE", owned by the process EFile.exe. When RFs sends a message to the session connected to EFile, for e.g: EFileRead, with IPC arguments. EFILE - An active object server continuously checks and receives message, processes it and returns request status, plus signal client request semaphore. 
+
+- # HLE handling
+    * EKA2L1 will receive messages and execute it each 64 ticks (this time is too small, may need to adjust it). A message that is delivered will be received in server::process_ipc_async(), made it freed from the delivered queue, processed and then signal request sema (sema_ptr request_sema)
