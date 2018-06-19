@@ -8,4 +8,4 @@ Environment data layout by default:
 - User::CommandLine returns the arguments called in command line. This is slot 1 content but filter the executable path.
 - User::CommandLineLength returns the length of User::CommandLine.
 
-For example, The Sims 3 check slot 1 for executable path to make sure everything is all right. Slot 2, and 3 are for debugging.
+For example, Apparc app usually uses Slot 2, and 3 are for whichever file system session handle and file handle is used for.
