@@ -41,3 +41,4 @@
         short dest_handle;
     }
 ```
+   * See all small opcode [here](https://github.com/SymbianSource/oss.FCL.sf.os.graphics/blob/ff133bc50e6158bfb08cc093b0f0055321dcde99/windowing/windowserver/SERVER/w32cmd.h#L143). It's huge :D
