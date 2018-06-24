@@ -28,3 +28,16 @@
 - # HLE handling
     * EKA2L1 will receive messages and execute it each 64 ticks (this time is too small, may need to adjust it). A message that is delivered will be received in server::process_ipc_async(), made it freed from the delivered queue, processed and then signal request sema (sema_ptr request_sema).
    * The implementation of the IPC is heavily modified from Citra.
+
+- # Sub session, embedded IPC call
+    * Sub-session is a session that dedicated for only one IPC function call. 
+    * It may sounds weird, but it's use for performance purpose. 
+    * Sometimes, there is IPC call that transfers buffer data to server. These buffer data contains a command header, which we can unpack and get another small call (opcode) to do. This is also used for performance purpose.
+    * An example is RWsSession. The EWsMessCommandBuffer sends command buffers to the server, stored in arg1 (not confirmed). A command buffer has following structure
+```c++
+    struct TWsMsgHeader {
+        short op;
+        short cmd_length;
+        short dest_handle;
+    }
+```
