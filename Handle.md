@@ -14,3 +14,5 @@ Symbian Handle is pretty similar to 3DS's handle.
 
 - Implementation
     - EKA2L1's implementation of this devirded from Citra's handle table. 
+    - [ObjectIx Header (EKA2)](https://github.com/bentokun/EKA2L1/blob/wsvr-back/src/emu/core/include/core/kernel/object_ix.h)
+    - [ObjectIx source and inspection (EKA2)](https://github.com/bentokun/EKA2L1/blob/wsvr-back/src/emu/core/src/kernel/object_ix.cpp)
