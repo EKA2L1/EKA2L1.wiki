@@ -12,6 +12,40 @@ Symbian Handle is pretty similar to 3DS's handle.
     - Both 3DS and Symbian uses first 15 bit for the index of object in handle array.
     - Special handles are similar, but swapped.
 
+- Inspect the handle
+    - EKA2: here is the preview code in EKA2L1
+
+       ```c++
+        handle_inspect_info inspect_handle(uint32_t handle) {
+            handle_inspect_info info;
+
+            // Shift 31 bits to get the highest bit, it will tell us if
+            // the handle is special or not
+            if (handle >> 31 == 1) {
+                info.special = true;
+                info.special_type = static_cast<special_handle_type>(handle);
+
+                return info;
+            } else {
+                info.special = false;
+            }
+ 
+            // Shift 30 bit, get the last bit, tell us if handle array is thread-local.
+            if (((handle >> 30) & 0x1) == 1) {
+                info.handle_array_local = true;
+            } else {
+                info.handle_array_local = false;
+            }
+
+            // Get no close and index
+            info.no_close = handle & 0x8000;
+            info.object_ix_next_instance = (handle >> 16) & 0b0011111111111111;
+            info.object_ix_index = handle & 0x7FFF;
+
+            return info;
+        }
+       ```
+
 - Implementation
     - EKA2L1's implementation of this devirded from Citra's handle table. 
     - [ObjectIx Header (EKA2)](https://github.com/bentokun/EKA2L1/blob/wsvr-back/src/emu/core/include/core/kernel/object_ix.h)
