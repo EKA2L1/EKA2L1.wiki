@@ -1,4 +1,4 @@
-* If you want to donate, here rea my links:
+* If you want to donate, here are my links:
   * Donate through my Paypal: paypal.me/Thi573
   * Or monthly through my Patron: patreon.com/fewdspuck
   * Contact: fewdspuckrito@gmail.com
