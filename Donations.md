@@ -1,5 +1,4 @@
-* This OS design is bad from start, because It's exposing C++ API everywhere, so I need to deal with specific ABI (Vtable overwriting, typeinfo...), but also try to implement HLE functions and did the GUI. Working on this is hell, because as I known, no OS exposes OS C++ API for user to use, but rather made a C interface (Windows, Linux POSIX, even game console, etc). Not only that, system calls use C++ classes as arguments! But that's what I want, and I also want you to help me with this emulation hellhole if you can!
-
+* If you want to donate, here rea my links:
   * Donate through my Paypal: paypal.me/Thi573
   * Or monthly through my Patron: patreon.com/fewdspuck
   * Contact: fewdspuckrito@gmail.com
