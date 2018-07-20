@@ -1,2 +1,0 @@
-- Symbian uses thread switching context. Every thread has its own ThreadCreateInfo stored at the beggining stack
-- SP: Points to the stack start - sizeof(SThreadCreateInfo)
