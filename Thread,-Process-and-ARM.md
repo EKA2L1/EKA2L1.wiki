@@ -31,3 +31,6 @@
 
 # Process
    - Each process has its own CodeSegment object, and its own address space. Except the global data address space and ram code address (EKA2L1), these are shared.
+
+# Critical
+   - A thread and process can be critical by setting critical flags using SVC call ProcessSetFlags or ThreadSetFlags. Shutting those down manually will results in the system rebooted. Here in EKA2L1, the window and app will be shutdown immediately to prevent data corruption.
