@@ -19,3 +19,5 @@
           - Z:\sys\bin\fbserv.exe
     ```
     * **Congrats**, you finish the setup. Now let's run game normally and test, or debug if you are a dev.
+
+Note: Disable the disassembler and memory viewer, those can cause race condition
