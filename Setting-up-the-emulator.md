@@ -8,7 +8,7 @@
      ![Directory like this](https://media.discordapp.net/attachments/463217723934113795/531277339619885056/unknown.png?width=543&height=473)
     * The directory should looks like that, and also contains the repackage file.
     * In command prompt, run *eka2l1 -irpkg v94 <NAME_OF_RPKG_FILE>*. After that, there should be a *drives/v94* folder with a bunch of system files.
-    * Install some random apps/games using *eka2l1 -install 0 <name_of_sis>*. EKA2L1 doesn't do any validation, and has really poor support for recursive SIS, so you should try some simple SIS file.
+    * Install some random apps/games using *eka2l1 -install <name_of_sis>*. EKA2L1 doesn't do any validation, and has really poor support for recursive SIS, so you should try some simple SIS file.
     * List the apps using *eka2l1 -listapp*. Remember the number of the app you want to run.
     * Run an app using *eka2l1 -app <number>*. After seeing config.yml and coreconfig.yml created, exit immidiately.
     * Put these text on coreconfig.yml
