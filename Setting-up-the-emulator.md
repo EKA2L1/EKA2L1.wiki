@@ -21,7 +21,7 @@
    * Disable the disassembler and memory viewer, those can cause race condition.
    * Emulator can detect Symbian version and phone models at RPKG install time, through files in Z:\Resource\Versions\platform.txt and Z:\Resource\Versions\product.txt. Those files are generally always available, but if it doesn't, please tell me so I can get a workaround.
    * Having an accurate experience requires some servers to be LLEd:
-      * Put these text on coreconfig.yml
+      * Put these text on config.yml
        ```yaml
           startup:
           - Z:\sys\bin\centralrepositorysrv.exe
