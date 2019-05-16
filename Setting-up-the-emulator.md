@@ -13,8 +13,8 @@
     * Install an app using *eka2l1 --install <SIS_FILE>*. If something crash, please open an issue.
     * Install the repackage file using: *eka2l1 --irpkg <PATH_TO_RPKG_FILE>*. After that, in the drives/z/ folder, there should be another folder which has the name of the product code of phone you dumped the RPKG from.
     ![Image](https://cdn.discordapp.com/attachments/463217723934113795/538972192927645745/unknown.png)
-    * List the apps using *eka2l1 --listapp*. Remember the number of the app you want to run.
-    * Run an app using *eka2l1 --app <number>*.
+    * List the apps using *eka2l1 --listapp*. Remember the UID/name/path the app you want to run.
+    * Run an app using *eka2l1 --app <UID/name/executable_virtual_path>*.
     * **Congrats**, you finish the setup. Now let's run game normally and test, or debug if you are a dev.
 
 ## Some notes
