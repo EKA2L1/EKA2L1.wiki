@@ -1,17 +1,25 @@
 - Code structure:
    - emu: Contains emulator code
+     * arm: contains ARM Jitter and Interpreter
      * common: Code that uses frequently and referenced much in the emulator code
-     * core: The emulator core code, includes memory, cpu, audio handling code, etc...
-          * hle/epoc9: contains epoc9 HLE implementation
-          * arm: contains ARM Jitter and Interpreter
-          * abi: contains abi related code
-          * hle: contains code that resolves bridging, functions management, etc...
+     * console: Contains bootstrap code for console executable on Win32 and Linux.
+     * debugger: Contains code for the GUI debugger and interfaces.
+     * disasm: Contains code that help disassembling ARM instructions.
+     * drivers: This module contains class acts as driver, communicating and presents IO, graphical result from guest environment to host.
+     * epoc: The emulator core code, includes memory, cpu, audio handling code, etc...
           * kernel: kernel implementation
           * services: IPC services and sessions implementation
-     * lazarus: GUI written in Pascal
-     * qt: GUI using QT
+          * mem: Mem model implementations
+          * utils: Utilities for helping kernel and services code.
+          * loader: This is separate from kernel, it implements binary parsing of code file (DLL, EXE) and misc files (ROM, resources, etc...)
+     * hle: Contains code that let emulated environment contacts with host about system calls and more.
+     * manager: The library that manages configuration, installation and scripting.
+     * scripting: Contains Python scripting module for EKA2L1
 
    - external: Dependencies
+   - intests: Test on real hardware.
+   - tests: Test for the emulator on host.
+   - tools: Misc tools that help others, made from emulator's code.
 
 - Naming convention:
   * Use ```std_naming``` convention for types and functions.
