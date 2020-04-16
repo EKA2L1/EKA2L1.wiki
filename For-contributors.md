@@ -33,5 +33,3 @@
   * Reference is pointer in disguise, so replace it will eka2l1::ptr<struct>
   * Use the Symbian naming convention for arguments and function naming. Inside the function, use normal EKA2L1 coding
 convention.
-
-- Overview: [Here](https://bentokun.github.io/eka2l1/doc/html/)
