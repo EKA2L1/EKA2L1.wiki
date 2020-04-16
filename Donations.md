@@ -1,3 +1,3 @@
-* If you want to donate, here are my links:
+* pent0
   * Donate through my Paypal: paypal.me/Thi573
-  * Contact: fewdspuckrito@gmail.com
+  * Donate through Momo: Contact me on Discord.
