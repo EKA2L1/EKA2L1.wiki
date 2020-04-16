@@ -7,6 +7,7 @@
      * disasm: Contains code that help disassembling ARM instructions.
      * drivers: This module contains class acts as driver, communicating and presents IO, graphical result from guest environment to host.
      * epoc: The emulator core code, includes memory, cpu, audio handling code, etc...
+          * dispatcher: Handlers for routing function in Symbian library replacements (basically HLE)
           * kernel: kernel implementation
           * services: IPC services and sessions implementation
           * mem: Mem model implementations
@@ -20,6 +21,7 @@
    - intests: Test on real hardware.
    - tests: Test for the emulator on host.
    - tools: Misc tools that help others, made from emulator's code.
+   - patch: Folder contains native Symbian library source code, interacts with emulator with the intent to replace original Symbian libraries contacting hardware or causing troubles.
 
 - Naming convention:
   * Use ```std_naming``` convention for types and functions.
