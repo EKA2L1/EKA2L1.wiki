@@ -7,10 +7,10 @@ A EKA2 ROM (Symbian 8.2 or upper), is needed for this emulator to run game. You 
    * Download [ROMPatcher+](http://www.symbian-toys.com/rompatcherplus.aspx). 
    * Using Dump ROM option to dump the ROM.
 
-After you got the ROM, copy it to your PC, uses File/Install ROM in the emulator.
-
 - Dumping ROFS+ROM to RPKG
    * EKA2L1 requires a Z drive archive, which consists of ROFS+ROM, for performance and system critical booting. To do this, first, download [Dumber](https://github.com/EKA2L1/Dumber) and install it.
    * Make sure you have about ~200 MB free on the E drive. If you don't have a memory card, this won't work.
    * Run the **Dumber** app in *Rnd Tools* folder on your menu. If it is not there, hack your phone and open and run **C:\sys\bin\Dumber.exe**
    * Get your RPKG in E:\SYM.RPKG
+
+After getting both of the ROM and the RPKG, use the installer in EKA2L1 UI to install them.
