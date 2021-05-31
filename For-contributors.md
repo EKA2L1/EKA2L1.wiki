@@ -1,6 +1,7 @@
-- Code structure:
+## Code structure:
    - emu: Contains emulator code
-     * arm: contains ARM Jitter and Interpreter
+     * android: Contains Android backend implementation.
+     * cpu: Contains CPU emulation, mostly ARM Recompiler and Interpreter
      * common: Code that uses frequently and referenced much in the emulator code
      * console: Contains bootstrap code for console executable on Win32 and Linux.
      * debugger: Contains code for the GUI debugger and interfaces.
@@ -15,7 +16,7 @@
           * loader: This is separate from kernel, it implements binary parsing of code file (DLL, EXE) and misc files (ROM, resources, etc...)
      * hle: Contains code that let emulated environment contacts with host about system calls and more.
      * manager: The library that manages configuration, installation and scripting.
-     * scripting: Contains Python scripting module for EKA2L1
+     * scripting: Contains Python and Lua scripting module for EKA2L1. Lua is set as default scripting language for the emulator.
 
    - external: Dependencies
    - intests: Test on real hardware.
@@ -23,13 +24,23 @@
    - tools: Misc tools that help others, made from emulator's code.
    - patch: Folder contains native Symbian library source code, interacts with emulator with the intent to replace original Symbian libraries contacting hardware or causing troubles.
 
-- Naming convention:
+## Contributing convention:
+### C++ Code  
   * Use ```std_naming``` convention for types and functions.
-  * For modules implementation, please reference to Symbian naming convention for function. Implementation doesn't need to use that naming convention.
+  * For enum value's name and constants, please use ```ALL_UPPER_CASE``` convention.
+  * Constants that are used frequently should be declared and named properly, for ease of understanding the code.
+  * Try to use constexpr or static whether you can.
+  * Class/struct member name should be ended with a ```_```
 
-- HLE contributing knowledge:
+### Java code: Nearly same as normal Android's coding convention
+  * Use ```LambdaCase``` convention for types and functions.
+  * For enum value's name and constants, please use ```ALL_UPPER_CASE``` convention.
+
+### Commits
+  * Try to separate commits to make the changes correspond with the commit name. Please avoid merging all changes together and name it for example ```fix error```.
+  * Name the commit with the following form: ```<part_changed>: <changes>```. For example: ```loader: Add support for parsing old SIS```
+
+## HLE contributing knowledge:
   * Reference to Symbian OSS repo for implementation. 
   * Pointer should be wrapped in eka2l1::ptr<struct>
   * Reference is pointer in disguise, so replace it will eka2l1::ptr<struct>
-  * Use the Symbian naming convention for arguments and function naming. Inside the function, use normal EKA2L1 coding
-convention.
