@@ -7,5 +7,3 @@
 
 - Some guide on EKA2:
    * I pretty much implement everything needed. Your work is to reorder the system calls index to fit your platform.
-
-- How to easily guess the system call's usage? In epoc/kernel/libmanager.cpp, there is a big commented code, which includes register_exports and <include/epoc6n.def>, etc... Commented out those code, recompile, run EKA2L1 with Unicorn, turns on log_functions (?) in coreconfig.yml. This will make EKA2L1 emit logs with function call names. After those function call names, there may be some log saying: Unimplemented system call 0x????. You can guess the usage from there.
