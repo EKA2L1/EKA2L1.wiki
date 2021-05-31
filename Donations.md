@@ -1,3 +1,3 @@
-* pent0
-  * Donate through my Paypal: paypal.me/Thi573
-  * Donate through Momo: Contact me on Discord.
+Please visit this ``Sponsor this project`` section. We only accept donations there.
+
+Note that this is separate dev PayPal. We do stuff all together, so we would appreciate it if you could spend the money equally.
